@@ -1,0 +1,185 @@
+/* Designing Connections — the portfolio's own layer.
+   The two projects bring their own stylesheets, each scoped to its section
+   (.laf-page, .aq-page). This file sets the shared canvas, the opening, the
+   project index, the chapter rules between projects, the bridge and contact. */
+@font-face { font-family: "SP Sans"; src: url("../fonts/SpaceGrotesk-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "SP Sans"; src: url("../fonts/SpaceGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "SP Serif"; src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "SP Serif"; font-style: italic; src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "SP Mono"; src: url("../fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "SP Mono"; font-weight: 500; src: url("../fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --sp-paper: #FDFDFA; --sp-white: #FFFFFF; --sp-ink: #191919; --sp-ink-2: #666666; --sp-hair: #E5E7E2;
+  --sp-sans: "SP Sans", "Space Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --sp-serif: "SP Serif", "Instrument Serif", Georgia, serif;
+  --sp-mono: "SP Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sp-wide: 1240px;
+  --sp-pad: clamp(20px, 6vw, 120px);
+  --sp-focus: 0 0 0 3px var(--sp-paper), 0 0 0 5px var(--sp-ink);
+  --inner-header-height: 0px; /* read by the ArtQuest stylesheet for scroll margins */
+}
+
+/* base (what the projects expect from a page) ------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body.sp { margin: 0; background: var(--sp-paper); color: var(--sp-ink); font: 400 20px/1.5 var(--sp-sans); overflow-x: clip; }
+img, video { max-width: 100%; height: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.sp a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sp a:hover { text-decoration-thickness: 2px; }
+.sp :focus-visible { outline: none; box-shadow: var(--sp-focus); border-radius: 2px; }
+.sp-skip { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 10px 14px; background: var(--sp-ink); color: var(--sp-paper) !important; font: 500 14px/1.2 var(--sp-mono); text-decoration: none; }
+.sp-skip:focus { top: 12px; }
+
+/* each project keeps its own palette and type; they share the canvas and the measure */
+.sp .sp-project { --pad: var(--sp-pad); --wide: var(--sp-wide); position: relative; background: var(--sp-paper); scroll-margin-top: 0; }
+.sp .sp-project:focus { outline: none; }
+.sp .project-detail-main { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding-bottom: 0; }
+.sp .project-meta { display: flex; flex-wrap: wrap; gap: 16px clamp(24px, 4vw, 48px); margin: clamp(28px, 4vw, 40px) 0 0; padding-top: 18px; }
+.sp .project-meta > div { min-width: 8rem; max-width: 22rem; }
+.sp .project-meta dt { margin: 0 0 4px; }
+
+.sp-n { font: 500 .78em/1 var(--sp-mono); letter-spacing: .04em; }
+
+/* top line: normal flow, scrolls away ---------------------------------------------- */
+.sp-top { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 32px; font: 400 13px/1.4 var(--sp-mono); letter-spacing: .02em; }
+.sp-top p { margin: 0; display: flex; gap: 14px; }
+.sp-top-id a { font-weight: 500; text-decoration: none; }
+.sp-top-id span { color: var(--sp-ink-2); }
+.sp-top-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.sp-top-nav a { text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
+.sp-top-nav a:hover { border-bottom-color: currentColor; }
+.sp-top-nav .sp-n { color: var(--sp-ink-2); margin-right: 4px; }
+
+/* the opening: oversized type over a diptych of the two projects ------------------
+   "Connections." runs across both plates; the plates hold real artwork from each project. */
+.sp-intro { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: clamp(36px, 4.6vw, 64px) 0 clamp(88px, 10vw, 150px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); }
+.sp-title { grid-row: 1; grid-column: 1 / -1; margin: 0; font-weight: 400; position: relative; z-index: 2; pointer-events: none; }
+.sp-name { display: block; font: 700 clamp(22px, 2.3vw, 32px)/1.1 var(--sp-sans); letter-spacing: -.02em; }
+.sp-display { display: block; margin-top: clamp(14px, 1.8vw, 26px); }
+.sp-d1, .sp-d2 { display: block; }
+.sp-d1 { font: 700 clamp(58px, 12.4vw, 184px)/.84 var(--sp-sans); letter-spacing: -.062em; margin-left: -.045em; }
+.sp-d2 { font: italic 400 clamp(66px, 14.2vw, 210px)/.86 var(--sp-serif); letter-spacing: -.035em; padding-left: 15.5%;
+  /* a halo in the page colour, so the plate edges stop short of the letters */
+  text-shadow: 0 3px 0 var(--sp-paper), 0 -3px 0 var(--sp-paper), 3px 0 0 var(--sp-paper), -3px 0 0 var(--sp-paper), 2px 2px 0 var(--sp-paper), -2px 2px 0 var(--sp-paper), 2px -2px 0 var(--sp-paper), -2px -2px 0 var(--sp-paper); }
+.sp-lede { grid-row: 1; grid-column: 9 / -1; align-self: start; margin-top: 4px; position: relative; z-index: 3; }
+.sp-sub { margin: 0 0 14px; font: 500 13px/1.35 var(--sp-mono); letter-spacing: .08em; text-transform: uppercase; }
+.sp-lede p:not(.sp-sub) { margin: 0; font: 400 clamp(16px, 1.3vw, 18.5px)/1.42 var(--sp-sans); letter-spacing: -.005em; }
+
+/* project index: two plates of real artwork */
+.sp-index { grid-row: 2; grid-column: 1 / -1; margin-top: calc(-1 * clamp(44px, 6.6vw, 96px)); }
+.sp-index-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
+.sp-pv-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--sp-ink); }
+.sp .sp-pv-link:focus-visible { box-shadow: none; }
+.sp .sp-pv-link:focus-visible .sp-pv-art { box-shadow: var(--sp-focus); }
+.sp-pv-art { position: relative; display: block; aspect-ratio: 1.48 / 1; background: var(--sp-white); border: 1px solid var(--sp-hair); border-radius: 4px; overflow: hidden; transition: border-color .2s ease; }
+.sp-pv-link:hover .sp-pv-art { border-color: #BFC2BC; }
+.sp-pv-text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 6px; padding-top: 16px; }
+.sp-pv-no { grid-row: 1 / span 3; padding-top: 6px; font: 500 12px/1 var(--sp-mono); letter-spacing: .06em; color: var(--sp-ink-2); }
+.sp-pv-t { font: 700 clamp(21px, 1.9vw, 27px)/1.05 var(--sp-sans); letter-spacing: -.03em; }
+.sp-pv-t i { margin-left: .2em; font: italic 400 1.1em/1.05 var(--sp-serif); letter-spacing: -.01em; }
+.sp-pv-d { font: 400 14.5px/1.5 var(--sp-sans); color: #3D3D3D; max-width: 34em; }
+.sp-pv-go { font: 500 12.5px/1.4 var(--sp-mono); letter-spacing: .02em; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.sp-pv-link:hover .sp-pv-go { text-decoration-thickness: 2px; }
+
+/* LA preview: four real footprints; hover or keyboard focus names them */
+.sp-fp { position: absolute; display: block; }
+.sp-fp img { display: block; width: 100%; height: auto; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.sp-fp-1 { width: 40%; left: 7%; top: 19%; }
+.sp-fp-2 { width: 29%; left: 50%; top: 24%; }
+.sp-fp-3 { width: 21%; left: 34%; top: 60%; }
+.sp-fp-4 { width: 19%; left: 77%; top: 58%; }
+.sp-fp-name { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 4px); padding: 3px 8px; white-space: nowrap; font: 500 11px/1.2 var(--sp-mono); letter-spacing: .02em; color: var(--sp-ink); background: var(--sp-white); border: 1px solid var(--sp-hair); border-radius: 999px; opacity: 0; transition: opacity .2s ease, transform .2s ease; }
+.sp-fp:hover .sp-fp-name, .sp-pv-link:focus-visible .sp-fp-name { opacity: 1; transform: translate(-50%, 0); }
+.sp-fp:hover img { transform: scale(1.03); }
+@media (hover: none) { .sp-fp-name { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ArtQuest preview: three real 2026 cards; they open a little on hover or focus */
+.sp-cd { position: absolute; display: block; width: 28%; top: 25%; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.sp-cd .aq-card { box-shadow: 0 1px 1px rgba(25, 25, 25, .06), 0 16px 30px -16px rgba(25, 25, 25, .40); }
+.sp-cd-1 { left: 19%; transform: rotate(-9deg); z-index: 1; }
+.sp-cd-2 { left: 37%; top: 21%; transform: rotate(-1deg); z-index: 2; }
+.sp-cd-3 { left: 55%; transform: rotate(8deg); z-index: 3; }
+.sp-pv-link:hover .sp-cd-1, .sp-pv-link:focus-visible .sp-cd-1 { transform: translate(-12%, 3%) rotate(-14deg); }
+.sp-pv-link:hover .sp-cd-2, .sp-pv-link:focus-visible .sp-cd-2 { transform: translateY(-5%) rotate(-1deg); }
+.sp-pv-link:hover .sp-cd-3, .sp-pv-link:focus-visible .sp-cd-3 { transform: translate(12%, 3%) rotate(13deg); }
+
+/* practice: the rest of the introduction, after the work */
+.sp-about { grid-row: 3; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(56px, 7vw, 104px); padding-top: 18px; border-top: 1px solid var(--sp-hair); }
+.sp-about p { margin: 0; font: 400 clamp(18px, 1.55vw, 22px)/1.4 var(--sp-sans); letter-spacing: -.01em; }
+.sp-about .sp-about-k { grid-column: 1 / span 3; font: 500 12px/1.9 var(--sp-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sp-ink-2); }
+.sp-about .sp-about-1 { grid-column: 4 / span 4; }
+.sp-about .sp-about-2 { grid-column: 9 / span 4; }
+
+/* chapter rule at the head of each project ------------------------------------------ */
+.sp-chapter { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: 18px 0 0; border-top: 1px solid var(--sp-ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 28px; font: 400 13px/1.4 var(--sp-mono); letter-spacing: .02em; color: var(--sp-ink); }
+.sp-chapter p { margin: 0; }
+.sp-chapter-t { font: 700 15px/1.3 var(--sp-sans); letter-spacing: -.005em; }
+.sp-chapter-t .sp-n { margin-right: 8px; }
+.sp-chapter-t i { font: italic 400 17px/1 var(--sp-serif); margin-left: 4px; }
+.sp-chapter-m { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--sp-ink-2); }
+.sp-chapter-m a { color: var(--sp-ink); }
+.sp-end { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: clamp(56px, 7vw, 96px) auto 0; padding-bottom: clamp(32px, 4vw, 56px); font: 400 13px/1.4 var(--sp-mono); text-align: right; }
+
+/* bridge from LA Footprints into ArtQuest -------------------------------------------- */
+.sp-bridge { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: clamp(64px, 8vw, 112px) 0 clamp(80px, 9vw, 128px); border-top: 1px solid var(--sp-hair); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.sp-bridge-objs { display: flex; align-items: center; background: transparent; overflow: visible; }
+.sp-bridge-token { width: 46%; flex: 0 0 auto; filter: drop-shadow(0 14px 18px rgba(25, 25, 25, .14)); }
+.sp-bridge-line { flex: 1 1 auto; min-width: 16px; height: 0; border-top: 1px dashed #9A9D97; margin: 0 -2px; }
+.sp-bridge-card { flex: 0 0 30%; transform: rotate(6deg); }
+.sp-bridge-card .aq-card { box-shadow: 0 1px 1px rgba(25, 25, 25, .06), 0 16px 30px -16px rgba(25, 25, 25, .40); }
+.sp-bridge-h { margin: 0 0 20px; font: 700 clamp(30px, 3.6vw, 52px)/1 var(--sp-sans); letter-spacing: -.04em; }
+.sp-bridge-h i { display: block; font: italic 400 1.1em/1 var(--sp-serif); letter-spacing: -.015em; }
+.sp-bridge-text p { margin: 0 0 18px; max-width: 34em; font: 400 17px/1.6 var(--sp-sans); }
+.sp-bridge .sp-bridge-go { margin-top: 26px; font: 500 14px/1.4 var(--sp-mono); }
+
+/* contact ------------------------------------------------------------------------ */
+.sp-contact { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: clamp(80px, 10vw, 150px) 0 clamp(64px, 8vw, 110px); border-top: 1px solid var(--sp-ink); }
+.sp-contact-h { margin: 0 0 clamp(36px, 4vw, 56px); font: 700 clamp(52px, 9vw, 136px)/.9 var(--sp-sans); letter-spacing: -.055em; }
+.sp-contact-h i { font: italic 400 1.1em/.9 var(--sp-serif); letter-spacing: -.03em; }
+.sp-contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 80px); align-items: start; }
+.sp-contact-who { margin: 0; font: 400 17px/1.6 var(--sp-sans); }
+.sp-contact-who b { font-weight: 700; }
+.sp-contact-links { list-style: none; margin: 0; padding: 0; }
+.sp-contact-links li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--sp-hair); }
+.sp-contact-links li:last-child { border-bottom: 1px solid var(--sp-hair); }
+.sp-k { font: 500 12px/1.4 var(--sp-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sp-ink-2); }
+.sp-contact-links a { font: 400 clamp(20px, 2.2vw, 30px)/1.2 var(--sp-sans); letter-spacing: -.02em; overflow-wrap: anywhere; }
+
+.sp-foot { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: 24px 0 40px; border-top: 1px solid var(--sp-hair); font: 400 12.5px/1.6 var(--sp-mono); color: var(--sp-ink-2); }
+.sp-foot p { margin: 0 0 8px; max-width: 70em; }
+.sp-foot a { color: var(--sp-ink); }
+
+/* responsive ------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .sp-lede { grid-row: 2; grid-column: 1 / span 9; margin: clamp(24px, 3vw, 36px) 0 0; }
+  .sp-index { grid-row: 3; margin-top: clamp(36px, 5vw, 56px); }
+  .sp-about { grid-row: 4; }
+  .sp-about .sp-about-k { grid-column: 1 / -1; margin-bottom: 10px; }
+  .sp-about .sp-about-1 { grid-column: 1 / span 6; }
+  .sp-about .sp-about-2 { grid-column: 7 / span 6; }
+}
+@media (max-width: 760px) {
+  .sp-intro { display: block; }
+  .sp-d1 { font-size: 17.5vw; }
+  .sp-d2 { font-size: 18.5vw; padding-left: 6%; }
+  .sp-lede { max-width: 32em; }
+  .sp-index-list { grid-template-columns: 1fr; gap: 44px; }
+  .sp-about { display: block; max-width: 34em; }
+  .sp-about p + p { margin-top: 14px; }
+  .sp-bridge, .sp-contact-grid { grid-template-columns: 1fr; }
+  .sp-bridge-objs { max-width: 420px; }
+  .sp-end { text-align: left; }
+}
+@media (max-width: 420px) {
+  .sp-top { font-size: 12px; row-gap: 2px; }
+  .sp-top-nav { gap: 4px 18px; }
+  .sp-top-nav .sp-n, .sp-top-nav .sp-long { display: none; }
+  .sp-contact-links li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-fp img, .sp-fp-name, .sp-cd, .sp-pv-art { transition: none !important; }
+  .sp-fp:hover img { transform: none; }
+}
