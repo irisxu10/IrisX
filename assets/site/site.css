@@ -121,6 +121,7 @@ img, video { max-width: 100%; height: auto; }
 .sp-chapter-t i { font: italic 400 17px/1 var(--sp-serif); margin-left: 4px; }
 .sp-chapter-m { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--sp-ink-2); }
 .sp-chapter-m a { color: var(--sp-ink); }
+.sp-chapter-note { flex-basis: 100%; max-width: 62em; font: 400 12.5px/1.55 var(--sp-mono); letter-spacing: .01em; color: var(--sp-ink-2); }
 .sp-end { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: clamp(56px, 7vw, 96px) auto 0; padding-bottom: clamp(32px, 4vw, 56px); font: 400 13px/1.4 var(--sp-mono); text-align: right; }
 
 /* bridge from LA Footprints into ArtQuest -------------------------------------------- */
@@ -151,6 +152,12 @@ img, video { max-width: 100%; height: auto; }
 .sp-foot { width: min(calc(100% - 2 * var(--sp-pad)), var(--sp-wide)); margin: 0 auto; padding: 24px 0 40px; border-top: 1px solid var(--sp-hair); font: 400 12.5px/1.6 var(--sp-mono); color: var(--sp-ink-2); }
 .sp-foot p { margin: 0 0 8px; max-width: 70em; }
 .sp-foot a { color: var(--sp-ink); }
+.sp-rights { margin: 4px 0 14px; border-top: 1px solid var(--sp-hair); border-bottom: 1px solid var(--sp-hair); }
+.sp-rights summary { cursor: pointer; padding: 12px 0; color: var(--sp-ink); list-style-position: inside; }
+.sp-rights summary:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 2px; }
+.sp-rights-body { padding: 4px 0 14px; }
+.sp-rights-body p { margin: 0 0 10px; max-width: 70em; }
+.sp-rights-body code { font: inherit; }
 
 /* responsive ------------------------------------------------------------------- */
 @media (max-width: 1024px) {

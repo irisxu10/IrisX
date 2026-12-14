@@ -13,7 +13,8 @@
  * Layers, kept distinct on purpose:
  *   FACT      street + path centrelines and water (TIGER/Line 2026), inside a
  *             circle one statute mile ACROSS (radius 804.672 m), north up, same
- *             scale on every badge; the place point (LA County LMS).
+ *             scale on every badge; the place point (US Census Geocoder or
+ *             TIGER/Line 2026, public domain; see data/points.json).
  *   COMPUTED  orientation ring: 36 ticks, length-weighted bearing of DRIVEABLE
  *             roads in 10-degree axial bins (each bin drawn twice, opposite);
  *             field cells: driveable street length per 100 m x 100 m cell,
@@ -241,7 +242,7 @@
     }
     out += '</g>';
     out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + INK + '" stroke-width="' + n(2 * k) + '"/>';
-    // the place point (LMS coordinate)
+    // the place point (public-domain reference point)
     out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + n(13 * k) + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="' + n(3 * k) + '"/>';
     out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + n(5 * k) + '" fill="' + INK + '"/>';
     return out;
@@ -293,8 +294,8 @@
     out += '<path d="M' + X0 + ' 1268H' + X1 + '" stroke="' + INK + '" stroke-width="1.2"/>';
     out += text('mono', coordLabel(place) + '   1 MILE ACROSS   NORTH UP', 17, X0, 1302, INK, 'start', 0.6);
     out += text('mono', ed.id === 'field' ? 'RING ORIENTATION · CELLS STREET M/100 M' : 'RING: STREET ORIENTATION', 17, X1, 1302, INK, 'end', 0.6);
-    var cred = 'STREETS + WATER: US CENSUS TIGER/LINE 2026   POINT: LA COUNTY LMS';
-    if (coll) cred = 'STREETS + WATER: TIGER/LINE 2026' + (coll === 'beyond' ? ' (ORANGE CO.)' : '') + '   PUBLIC REFERENCE POINT: ' + String(place.source && place.source.record_name === 'Los Angeles SHP' ? 'LA State Historic Park' : (place.source && place.source.record_name) || '').toUpperCase();
+    var cred = 'STREETS + WATER: US CENSUS TIGER/LINE 2026   POINT: ' + String((place.source && place.source.credit) || 'US CENSUS BUREAU');
+    if (coll) cred = 'STREETS + WATER: TIGER/LINE 2026' + (coll === 'beyond' ? ' (ORANGE CO.)' : '') + '   PUBLIC REFERENCE POINT: ' + String(place.reference_label || '').toUpperCase();
     out += text('mono', cred, fitSize('mono', cred, 15, X1 - X0, 10), X0, 1342, '#5E5E5A', 'start', 0.3);
     out += '</svg>';
     return out;
@@ -444,7 +445,7 @@
       out += text('monoM', line.toUpperCase(), fitSize('monoM', line.toUpperCase(), 18, cw - 110, 14), cx + 34, ty + 38, INK, 'start', 1);
     });
     out += '<path d="M' + X0 + ' ' + (H - 150) + 'H' + X1 + '" stroke="' + INK + '" stroke-width="2"/>';
-    out += text('mono', (o.footer || 'STREETS + WATER: US CENSUS BUREAU TIGER/LINE 2026   PLACES: LA COUNTY LOCATION MANAGEMENT SYSTEM'), 20, X0, H - 100, INK, 'start', 1);
+    out += text('mono', (o.footer || 'STREETS + WATER: US CENSUS BUREAU TIGER/LINE 2026   POINTS: US CENSUS GEOCODER + TIGER/LINE 2026'), 20, X0, H - 100, INK, 'start', 1);
     out += text('mono', 'RING: ORIENTATION OF DRIVEABLE STREETS   COLOUR: PERSONAL MEANING', 20, X0, H - 66, INK, 'start', 1);
     out += '</svg>';
     return out;
