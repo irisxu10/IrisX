@@ -190,3 +190,48 @@ img, video { max-width: 100%; height: auto; }
   .sp-fp img, .sp-fp-name, .sp-cd, .sp-pv-art { transition: none !important; }
   .sp-fp:hover img { transform: none; }
 }
+
+/* ---------------------------------------------------------------------------------
+   Refinement (2026-12-13): more breathing room. Scale down, not strip down.
+   Overrides only; the project files keep their own values.
+   --------------------------------------------------------------------------------- */
+/* opening: headline about 23% smaller, lighter overlap, artwork on the canvas itself */
+.sp-d1 { font-size: clamp(46px, 9.5vw, 142px); }
+.sp-d2 { font-size: clamp(52px, 10.9vw, 162px); }
+.sp-lede { margin-top: clamp(8px, 1.6vw, 24px); }
+.sp-lede p:not(.sp-sub) { line-height: 1.55; }
+.sp-index { margin-top: calc(-1 * clamp(14px, 2.4vw, 36px)); }
+.sp-index-list { gap: clamp(20px, 2.6vw, 40px); }
+.sp-pv-art { border: 0; border-radius: 0; background: transparent; }
+.sp-pv-text { padding-top: 10px; }
+
+/* LA Footprints · My LA: smaller headings and narrative, clearer reading column */
+.sp .laf-page .lafp-h2 { font-size: clamp(34px, 4.3vw, 60px); }
+.sp .laf-page .lafp-atlas-says-intro { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.55; }
+.sp .laf-page .lafp-pt .t { font-size: max(16px, 2.8cqw); }
+.sp .laf-page .lafp-read-k { font-size: 19px; }
+.sp .laf-page .lafp-read h4 { font-size: clamp(24px, 2vw, 30px); line-height: 1.08; }
+.sp .laf-page .lafp-read-says { font-size: clamp(19px, 1.55vw, 23px); line-height: 1.32; margin-bottom: 24px; }
+.sp .laf-page .lafp-turn--token { width: min(100%, 260px); }
+@media (min-width: 1181px) {
+  .sp .laf-page .lafp-atlas-wrap { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); column-gap: clamp(56px, 6.5vw, 120px); }
+  .sp .laf-page .lafp-reader { padding-left: clamp(24px, 2.4vw, 40px); border-left: 1px solid var(--sp-hair); }
+}
+
+/* ArtQuest hero: title about 20% smaller, photograph a little smaller, restrained card overlap */
+.sp .aq-page .aq-title { font-size: clamp(52px, 12.1vw, 170px); }
+.sp .aq-page .aq-hero-text { grid-column: 1 / 5; padding-right: clamp(0px, 2vw, 32px); }
+.sp .aq-page .aq-credits { margin-top: 32px; }
+.sp .aq-page .aq-hero-stage { grid-column: 6 / 13; }
+.sp .aq-page .aq-hero-fan { left: -9%; bottom: -10%; width: 33%; }
+@media (max-width: 1024px) {
+  .sp .aq-page .aq-hero-text { grid-column: 1 / -1; padding-right: 0; }
+  .sp .aq-page .aq-hero-stage { grid-column: 1 / -1; }
+  .sp .aq-page .aq-hero-fan { left: 2%; bottom: -14%; width: 32%; }
+}
+@media (max-width: 760px) {
+  .sp-d1 { font-size: 14.6vw; }
+  .sp-d2 { font-size: 15.6vw; }
+  .sp .aq-page .aq-title { font-size: clamp(46px, 13vw, 96px); }
+  .sp .aq-page .aq-hero-fan { position: relative; left: auto; bottom: auto; width: 74%; margin: -18% auto 0; }
+}
